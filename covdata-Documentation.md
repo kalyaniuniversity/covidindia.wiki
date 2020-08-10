@@ -32,4 +32,76 @@
   
   The `daily` parameter is by default `False`. The `state` parameter take either state code or state name. If `state` is not passed then a dictionary will be returned having all the state data.
 
+  * Get cumulative count for a particular date in India for every state
+
+        filter_data.get_dataset_by_date('10/3/2020')
+
+  `date` format should be `dd/mm/yyyy`
+
+  * Get count for for a particular date in India for every state
+
+        filter_data.get_count_by_date('10/3/2020', by='confirmed')   #Get confirmed count for every state on 10/3/2020
+
+  The `by` parameter options are `confirmed`, `recovered`, `death`
+
+  * Get cumulative count between two dates
+
+         filter_data.get_cum_dataset_between_date('30/1/2020', '5/4/2020', by='total recovered') 
+
+ The `by`parameter options are `total recovered`,`total confirmed`,`total death`
+
+  * Get daily count between two dates
+
+        filter_data.get_count_between_date('9/03/2020', '30/03/2020', by='confirmed')
+
+  The `by`parameter options are `recovered`,`confirmed`,`death`
+
+  * Get top/bottom ranked states
+
+        filter_data.rank(10, 'Total Confirmed', kind='top',cumulative=True, date='4/3/2020')  # top 10 cumulative cumulative count for date 4/3/2020
+        filter_data.rank(10, 'Total Confirmed', kind='top',cumulative=False, date='4/3/2020')  # top 10 daily counts for date 4/3/2020 for confirmed 
+        cases
+        filter_data.rank(10, 'Total Recovered', kind='bottom',cumulative=False, date='4/3/2020')  # bottom 10 daily counts for date 4/3/2020 for 
+        recovered cases
+        filter_data.rank(10, 'Total Recovered', kind='top',cumulative=True)  #Get top 10 recovered states in India
+
+
+# Visualization
+
+  * Visualize first/latest `n` days as daily or cumulative basis
+
+    * Visualize first/latest `n` days of recovered, confirmed and death altogether
+
+            from covdata.covidindia import visualizer 
+            viz= visualizer(init)
+            viz.head(num=15, daily=False, title='1st 15 cumulative plot')  
+            viz.head(num=15, daily=True, title='1st 15 daily count plot')
+            viz.tail(num=15, daily=True, title='latest 15 daily count plot')
+
+    * Visualize first/latest `n` days separately
+
+            viz.head(num=15, daily=False, title='1st 15 cumulative plot of recovered',typeof='recovered')  
+            viz.head(num=15, daily=True, title='1st 15 daily count plot of confirmed',typeof='confirmed')
+            viz.head(num=15, daily=True, title='1st 15 daily count plot of death',typeof='death')
+            viz.tail(num=15, daily=True, title='latest 15 daily count plot of death',typeof='death')
+
+    * Visualize first/latest `n` days for a particular state
+
+            viz.head(num=15, daily=True, title='1st 15 daily count plot of Maharashtra',state='mh')
+            viz.tail(num=15, daily=True, title='latest 15 daily count plot of deaths in West Bengal',typeof='death',state='wb')
+
+    * Visualize the whole scenario as daily or cumulative basis
+
+            viz.whole(daily=True, title='daily count plot for all states of recovery', typeof='recovered')
+            viz.whole(daily=False, title='Cumulative count plot for all states of recovery', typeof='recovered')
+            viz.whole(daily=True, title='daily count plot of Maharashtra',state='mh') 
+
+    * Visualize the scenario between two dates 
+
+            viz.graph_by_date('30/01/2020', '7/04/2020',state='tg', daily=True, title='daily count plot between 30/1/2020 and 7/4/2020 of 
+            telengana')
+            viz.graph_by_date('30/01/2020', '7/04/2020',state='tg', daily=True, title='daily count plot of confirmed cases between 30/1/2020 and 7/4/2020 
+            of telengana',typeof='confirmed')
+            
+
         
