@@ -1,8 +1,8 @@
 **Content**
 
-[Description](https://github.com/kalyaniuniversity/covidindia/wiki#covdatacovidindia-module)
+    [Description](https://github.com/kalyaniuniversity/covidindia/wiki#covdatacovidindia-module)
 
 
-[Installation](https://github.com/kalyaniuniversity/covidindia/wiki#installation)
+    [Installation](https://github.com/kalyaniuniversity/covidindia/wiki#installation)
 
 
