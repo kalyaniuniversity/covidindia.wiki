@@ -102,6 +102,31 @@
             telengana')
             viz.graph_by_date('30/01/2020', '7/04/2020',state='tg', daily=True, title='daily count plot of confirmed cases between 30/1/2020 and 7/4/2020 
             of telengana',typeof='confirmed')
+
+    * Visualize extra data with above plots
+
+      * Sometime it may becomes important to visualize some data along with the above plots to have an idea or a clear view. That can also be done by 
+        following
+
+               viz.whole(state='wb', typeof='confirmed', extdata={'<keyname>': < your_data_points_list >})
+
+       Just add an extra parameter named `extdata` which is a dictionary containing a list of values against a key value, which will be the name of the legend. More than one data can be passed with list of dictionaries. This parameter works with all of the above mentioned methods. Beside that, there are two more extra parameter `xlabel` and `ylabel` to set the x-axis and y-axis labels.
+
+
+# Demography
+
+In this section confirmed count cases can be seen for every state , every district or every city (if data available) with gender 
+
+ * Get the data for a place and for a date
+
+        from covdata.covidindia import Demographic_overview 
+        obj = Demographic_overview(init)
+        obj.demography(place='Delhi', date='all')
+        obj.demography(place='Mumbai', date='06/08/2020')
+
+The parameter `place` can take any district name or state name or city name.
+
+
             
 
         
