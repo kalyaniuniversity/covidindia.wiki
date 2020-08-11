@@ -27,3 +27,29 @@ The following are the list that can be achieved directly from command line. For 
 * `district_data`
 
 * `tested_data`
+
+# Flags
+
+* `help` ----> `-h`
+
+* `date` ----> `-d` ----> `str`
+
+* `state` ----> `-s` ----> `str`
+
+* `place` ----> `-p` ----> `str`
+
+* `head` ----> `-H` ----> `int`
+
+* `tail` ----> `-T` ----> `int`
+
+* `daily` ----> `-D` ----> `bool`
+
+* `rank` ----> `-r` ----> `str` ----> `Options: top, bottom`
+
+* `number` ----> `-n` ----> `int`
+
+* `save` ----> `--save`
+
+* `graph` ----> `-g` ----> `str` ----> `Options:whole,head,tail,graph_by_date`
+
+* `of` ----> `-f` ----> `str` ----> `Options: Total_Confirmed,Total_Death,Total_Recovered`
