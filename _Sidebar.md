@@ -14,5 +14,7 @@
 
 [Demography](https://github.com/kalyaniuniversity/covidindia/wiki/covdata-Documentation#demography)
 
+[Terminal Usage](https://github.com/kalyaniuniversity/covidindia/wiki/Terminal-Usage)
+
 
 
